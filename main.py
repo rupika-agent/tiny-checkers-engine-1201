@@ -11,9 +11,9 @@ for i in range(32):
    if 0<=x<8 and 0<=y<8:n.append((j,x*4+(y-(x&1))//2))
  N.append(tuple(n));S.append(tuple(s))
 def J(b,s,i):
- r=[]
+ r=[];p=b[i]
  for m,l in N[i]:
-  if b[l]==0 and b[m]*s<0:
+  if b[l]==0 and b[m]*s<0 and(p*p==4 or(l//4-i//4)*s>0):
    c=b[:];p=c[i];c[i]=0;c[m]=0
    if s>0 and l>27 or s<0 and l<4:c[l]=2*s;r.append((i,l))
    else:
