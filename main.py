@@ -42,17 +42,18 @@ def A(b,v):
  c[v[-1]]=p
  return c
 def E(b):
- s=0
+ s=0;n=0
  for i,p in enumerate(b):
   r=i//4;f=(i%4)*2+(r&1)
+  if p:n+=1
   if p==1:s+=100+6*r
   elif p==2:s+=150+max(0,5-abs(f-3)-abs(r-3))
   elif p==-1:s-=100+6*(7-r)
   elif p==-2:s-=150+max(0,5-abs(f-3)-abs(r-3))
- return s
+ return s+s*(24-n)//32
 def jn(v):
  return sum(1 for a,z in zip(v,v[1:]) if abs(a//4-z//4)==2)
-T={};C=[0];BD=10000
+T={};C=[0];BD=12000
 class X(Exception):pass
 def R(b,s,d,a,e,pl):
  C[0]+=1
