@@ -52,24 +52,31 @@ def E(b):
  return s
 def jn(v):
  return sum(1 for a,z in zip(v,v[1:]) if abs(a//4-z//4)==2)
-T={};C=[0];BD=12000
+T={};C=[0];BD=10000
 class X(Exception):pass
 def R(b,s,d,a,e,pl):
  C[0]+=1
  if C[0]>BD:raise X
+ k=(tuple(b),s);t=T.get(k)
+ if t and t[0]>=d:
+  if t[2]==0:return t[1]
+  if t[2]==1:a=max(a,t[1])
+  else:e=min(e,t[1])
+  if a>=e:return t[1]
  ms=M(b,s)
  if not ms:return -99900+pl
  if d<=0:
   ms=[v for v in ms if jn(v)]
   if not ms:return s*E(b)
- k=(tuple(b),s)
+ o=a;bm=None
  ms.sort(key=lambda v:(-jn(v),v[-1]))
- if k in T and T[k] in ms:ms=[T[k]]+[v for v in ms if v!=T[k]]
+ if t and t[3] in ms:ms=[t[3]]+[v for v in ms if v!=t[3]]
  for v in ms:
   x=-R(A(b,v),-s,d-1,-e,-a,pl+1)
   if x>a:
-   a=x;T[k]=v
+   a=x;bm=v
    if a>=e:break
+ T[k]=(d,a,1 if a>=e else 2 if a<=o else 0,bm)
  return a
 def best(b,s):
  ms=M(b,s)
